@@ -1,38 +1,41 @@
 # Litha Coffee Loading
 
-Un loader JavaScript qui prépare un café en 3D pendant le chargement d’un site ou d’une opération. La modale se superpose à la page existante. À la fin, elle s’efface pour révéler le site sur la même URL.
+Une machine à café 3D prépare votre boisson pendant le chargement du site. Quand le café est prêt, la modale s’efface et révèle la page sur la même URL.
 
-[Paquet npm](https://www.npmjs.com/package/litha-coffee-loading-3d) · [Démo en ligne](https://mathis-elr.github.io/litha-coffee-loading/) · [Vidéo MP4](docs/demo.mp4)
+**[Essayer la démo](https://mathis-elr.github.io/litha-coffee-loading/)** · **[Voir la vidéo guidée (MP4)](docs/demo.mp4)** · [Paquet npm](https://www.npmjs.com/package/litha-coffee-loading-3d)
 
-[![Voir la vidéo de démonstration](docs/demo-poster.webp)](docs/demo.mp4)
+[![Aperçu de la vidéo montrant le remplissage de la tasse](docs/demo-poster.webp)](docs/demo.mp4)
 
-## Installation
+## Dans la démo
 
-Installez le paquet depuis votre application.
+1. **Activez le son.** La machine démarre en silence. Cliquez sur l’icône du haut-parleur pour entendre la préparation pendant que le café coule et que la barre avance.
+2. **Essayez une autre boisson.** Quand « Café prêt » s’affiche, cliquez sur **Relancer un café** pour ouvrir le menu, puis choisissez **Espresso**, **Cappuccino** ou **Café long**.
+3. **Retrouvez la page.** Cliquez sur la tasse, ou sélectionnez **Continuer vers le site** avec **Tab** et appuyez sur **Entrée**. Sans action, la fermeture démarre automatiquement **3 secondes** après « Café prêt ».
+
+La démo autonome affiche une page vide derrière la modale. Sur votre site, sa fermeture révèle le contenu de la page en cours. **Échap** ferme la modale à tout moment. La sortie est immédiate si la préférence de réduction des animations est activée. [Essayer le mode sans pourcentage](https://mathis-elr.github.io/litha-coffee-loading/?mode=indeterminate)
+
+## Installer et intégrer
 
 ```sh
 npm install litha-coffee-loading-3d
 ```
 
-Pour créer une archive locale, exécutez `npm ci` puis `npm pack` à la racine du dépôt.
-
-## Intégration
-
-Importez le module et le CSS dans votre code client. L’ouverture peut se préparer pendant que le site charge. Appelez `finish()` lorsque l’opération réussit et `stop()` en cas d’erreur.
+Importez le module et le CSS côté client. Laissez le chargement du site et la préparation de la scène avancer en parallèle. Appelez `finish()` quand l’opération réussit et `stop()` en cas d’erreur.
 
 ```js
 import { createCoffeeLoader } from 'litha-coffee-loading-3d';
 import 'litha-coffee-loading-3d/styles.css';
 
-const loader = createCoffeeLoader({ completeMessage: 'Café prêt' });
-void loader.preload(); // Facultatif. Prépare la 3D sans ouvrir la modale.
+const loader = createCoffeeLoader();
+void loader.preload(); // Prépare la 3D sans ouvrir la modale. Facultatif.
 
 export async function chargerAvecCafe(chargerLeSite) {
   void loader.start();
 
   try {
-    await chargerLeSite();
+    const resultat = await chargerLeSite();
     loader.finish();
+    return resultat;
   } catch (error) {
     loader.stop();
     throw error;
@@ -40,17 +43,16 @@ export async function chargerAvecCafe(chargerLeSite) {
 }
 ```
 
-- **Durée inconnue** — `start()` affiche une barre animée.
-- **Progression mesurable** — `start({ progress: 0 })`, puis `setProgress(percent)` avec les valeurs réelles de 0 à 100. Appelez `finish()` pour confirmer la réussite.
-- **Sortie** — Une fois le café prêt, la tasse est cliquable et activable au clavier. Sans interaction, la sortie démarre après 3 secondes. Échap ferme la modale. Avec les animations réduites, la fermeture se fait sans transition.
+- **Durée inconnue** — `start()` affiche un indicateur sans pourcentage.
+- **Progression mesurable** — démarrez avec `start({ progress: 0 })`, mettez à jour avec `setProgress(percent)`, puis appelez `finish()` pour signaler la fin.
 
 ## API
 
 | Méthode | Rôle |
 |---|---|
 | `preload()` | Prépare la 3D et renvoie une promesse indiquant si elle est prête. |
-| `start(options?)` | Ouvre la modale quand la scène est prête. Renvoie `false` si le lancement est annulé ou si un cycle est actif. |
-| `setProgress(percent)` | Affiche une progression bornée de 0 à 100 et bascule en mode déterminé. |
+| `start(options?)` | Ouvre la modale lorsque la scène est prête. Avec `chooseDrink: true`, la promesse attend le choix. Renvoie `false` si le lancement est annulé, si un cycle est actif ou si l’instance a été détruite. |
+| `setProgress(percent)` | Pendant le chargement, affiche la progression bornée de 0 à 100 et bascule en mode déterminé. |
 | `finish()` | Confirme la réussite. Si le travail finit avant l’ouverture, la modale reste fermée. |
 | `stop()` / `destroy()` | `stop()` ferme immédiatement. `destroy()` libère aussi les ressources au démontage. |
 
@@ -59,17 +61,22 @@ export async function chargerAvecCafe(chargerLeSite) {
 | Option | Effet |
 |---|---|
 | `loadingMessage`, `completeMessage`, `accentColor` | Textes du statut et couleur de la progression. |
-| `autoClose`, `closeDelayMs` | Fermeture temporisée activée par défaut, après 3 000 ms. `autoClose: false` attend l’action de l’utilisateur. |
-| `drink` | Espresso par défaut. Choix possibles `espresso`, `lungo`, `cappuccino`, `doppio` et `americano`. |
-| `sound` | Affiche la commande audio par défaut. Le son s’active sur demande. |
-| `onReplay` | Affiche « Relancer un café » à la fin et appelle la fonction fournie. |
+| `autoClose`, `closeDelayMs` | Fermeture temporisée activée par défaut avec `autoClose: true` et `closeDelayMs: 3000`. Pour attendre une action, utilisez `autoClose: false`. |
+| `drink` | Recette initiale. Valeurs disponibles `espresso` (par défaut), `lungo`, `cappuccino`, `doppio` et `americano`. |
+| `sound` | `true` par défaut, ce qui affiche le bouton audio lorsque la 3D est disponible. L’utilisateur active le son via ce bouton. |
+| `onReplay` | Active le bouton facultatif **Relancer un café**. Un clic ferme le cycle terminé et appelle la fonction fournie. |
 
-`start({ drink: 'lungo' })` change la recette pour un cycle. `start({ chooseDrink: true })` ouvre le menu et attend le choix.
+Pour retrouver le menu de la démo, faites appeler `start({ chooseDrink: true })` par `onReplay`, puis pilotez le nouveau chargement. Pour imposer une recette sur un cycle, utilisez par exemple `start({ drink: 'lungo' })`.
 
-## Déploiement et démo
+## Exécuter en local
 
-Le paquet ESM fournit ses types, son CSS, le modèle et les médias. L’intégration a été testée avec Vite. Dans un framework avec rendu serveur, instanciez le composant côté client et appelez `destroy()` au démontage. Draco utilise un worker `blob:`. Si la 3D échoue, le statut HTML et la commande de fermeture restent disponibles.
+```sh
+npm ci
+npm start
+```
 
-La démo autonome affiche le loader au premier accès et laisse une page vide après sa fermeture. [Mode indéterminé](https://mathis-elr.github.io/litha-coffee-loading/?mode=indeterminate)
+Ouvrez la démo locale dans le navigateur. Pour créer une archive du paquet, exécutez `npm pack` à la racine du dépôt. [Démo locale](http://127.0.0.1:4173/)
 
-En local, lancez `npm ci` puis `npm start` à la racine du dépôt. [Démo locale](http://127.0.0.1:4173/) · [Crédits audio](src/assets/sound/CREDITS.md)
+## Compatibilité
+
+Le paquet ESM fournit ses types, son CSS, le modèle et les médias. L’intégration a été testée avec Vite. Dans un framework avec rendu serveur, instanciez le composant côté client et appelez `destroy()` au démontage. Draco utilise un worker `blob:`. Si la 3D échoue, le statut HTML et la commande de fermeture restent disponibles. [Crédits audio](src/assets/sound/CREDITS.md)
