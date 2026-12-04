@@ -382,13 +382,6 @@
 .coffee-scene--3d .coffee-cup-action span { display: none; }
 .coffee-cup-action:focus-visible { outline: 2px solid #efb77d; outline-offset: 2px; }
 
-@media (hover: hover) {
-  .coffee-scene--3d .coffee-cup-action:hover {
-    background: #efb77d10;
-    box-shadow: inset 0 0 0 1px #efb77da0;
-  }
-}
-
 .coffee-scene--unavailable .coffee-cup-action {
   position: static;
   width: auto;

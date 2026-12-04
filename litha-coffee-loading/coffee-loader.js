@@ -354,9 +354,6 @@ export function createCoffeeLoader({
       replayButton.hidden = typeof onReplay !== 'function';
       cupAction.hidden = false;
       setLevel(1);
-      if (!cupAction.hidden && document.activeElement === closeButton) {
-        cupAction.focus({ preventScroll: true });
-      }
       if (autoClose) {
         closeTimer = setTimeout(beginExit, closeDelayMs);
       }
