@@ -161,6 +161,6 @@ Faire les premières mesures de T10 sur la démo actuelle. Définir ensuite la s
 
 - À l’entrée, la scène apparaît avec une légère montée et le fond s’assombrit. La caméra conserve son cadrage.
 - Pendant la préparation, le tactile montre la barre et, si la progression est connue, le pourcentage. À la fin de la démo, la commande de rejeu reprend le style des cartes de boisson.
-- Après la réussite, la machine s’estompe et le fond commence son fondu 50 ms plus tard. La page révélée permet de choisir un autre café. La préférence de mouvement réduit retire ces transitions.
+- À la sortie, la machine s’estompe et le fond commence son fondu 50 ms plus tard. La fermeture laisse apparaître le contenu du site hôte sur la même URL. La préférence de mouvement réduit retire ces transitions.
 - À l’ouverture de la page, la lumière du studio monte pendant la préparation de la scène, puis la machine entre dans le cadre. Le rejeu utilise une ligne tactile avec un chevron et un séparateur fin.
 - La caméra glisse légèrement jusqu’au cadrage de face. Une fois le café prêt, le clic sur la tasse rapproche brièvement la caméra avant le fondu. Le même contrôle est activable au clavier et la sortie est directe avec le mouvement réduit.

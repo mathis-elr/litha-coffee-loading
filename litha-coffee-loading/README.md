@@ -93,6 +93,6 @@ npm ci
 npm start
 ```
 
-La démo locale s’ouvre sur [127.0.0.1:4173](http://127.0.0.1:4173/). L’URL principale simule une progression mesurable, lancée automatiquement avec la préparation de l’espresso. Une fois le café prêt, cliquez sur la tasse ou activez-la au clavier pour révéler la page. « Relancer un café » affiche les boissons sur l’écran tactile. Utilisez [le mode indéterminé](http://127.0.0.1:4173/?mode=indeterminate) pour tester une opération sans durée connue.
+La démo locale s’ouvre sur [127.0.0.1:4173](http://127.0.0.1:4173/). L’URL principale simule une progression mesurable, lancée automatiquement avec la préparation de l’espresso. Une fois le café prêt, cliquez sur la tasse ou activez-la au clavier pour fermer la modale. Sur un site qui intègre le composant, cette fermeture révèle le contenu déjà présent, sur la même URL. La démo autonome affiche une page vide après la fermeture. « Relancer un café » affiche les boissons sur l’écran tactile. Utilisez [le mode indéterminé](http://127.0.0.1:4173/?mode=indeterminate) pour tester une opération sans durée connue.
 
 Consultez les [crédits des enregistrements](assets/sound/CREDITS.md). Les règles de licence des dépendances et des ressources restent propres à leurs fichiers.

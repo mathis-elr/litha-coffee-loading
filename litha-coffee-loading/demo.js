@@ -35,5 +35,4 @@ async function runDemo(chooseDrink = false) {
   if (currentRun === demoRun) loader.finish();
 }
 
-document.querySelector('.demo-launch').addEventListener('click', () => void runDemo(true));
 await runDemo();
