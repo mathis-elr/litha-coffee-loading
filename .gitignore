@@ -1,0 +1,7 @@
+/litha-coffee-loading/node_modules/
+/.ndi-*
+/*.tgz
+/*.zip
+.env*
+!.env.example
+*.log

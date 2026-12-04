@@ -1,0 +1,28 @@
+{
+  "name": "litha-coffee-loading",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./coffee-loader.js"
+    },
+    "./styles.css": "./styles.css"
+  },
+  "files": [
+    "coffee-*.js",
+    "index.d.ts",
+    "styles.css",
+    "studio.css",
+    "assets/",
+    "vendor/draco/"
+  ],
+  "sideEffects": ["./styles.css", "./studio.css"],
+  "scripts": {
+    "start": "node serve.mjs"
+  },
+  "dependencies": {
+    "three": "0.183.2"
+  }
+}

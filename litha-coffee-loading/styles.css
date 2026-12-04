@@ -1,0 +1,441 @@
+@import url('./studio.css');
+
+.coffee-dialog {
+  --coffee-accent: #d3b480;
+  box-sizing: border-box;
+  width: min(94vw, 73dvh, 35rem);
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: #fff3dc;
+  font: normal 1rem/1.35 system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+.coffee-dialog :where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+.coffee-dialog[data-opening],
+.coffee-dialog[data-opening]::backdrop {
+  visibility: hidden;
+}
+
+.coffee-scene {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: .93;
+  container-type: size;
+}
+
+.coffee-close {
+  position: absolute;
+  z-index: 1;
+  top: var(--coffee-close-y);
+  left: var(--coffee-close-x);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  color: #fff3dc;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  visibility: hidden;
+}
+
+.coffee-scene--3d .coffee-close { visibility: visible; }
+
+.coffee-power {
+  position: relative;
+  display: block;
+  width: clamp(10px, 3cqh, 17px);
+  aspect-ratio: 1;
+  border: 1.5px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+}
+
+.coffee-power::before {
+  content: '';
+  position: absolute;
+  inset: -2px auto auto 50%;
+  width: 1.5px;
+  height: 55%;
+  transform: translateX(-50%);
+  background: currentColor;
+}
+
+.coffee-close:hover .coffee-power { color: #efb77d; }
+.coffee-scene--3d .coffee-close:focus-visible { outline: 0; }
+.coffee-close:focus-visible .coffee-power { outline: 2px solid #efb77d; outline-offset: 4px; }
+
+.coffee-close-label { display: none; }
+
+.coffee-scene--unavailable {
+  display: grid;
+  justify-items: center;
+  gap: .7rem;
+  padding: .75rem;
+  aspect-ratio: auto;
+  container-type: normal;
+  text-align: center;
+}
+
+.coffee-unavailable {
+  margin: 0;
+  color: #d6dacd;
+  font-size: .85rem;
+}
+
+.coffee-scene--unavailable .coffee-close {
+  position: static;
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  padding: 0 .75rem;
+  color: inherit;
+  border: 1px solid var(--coffee-accent);
+  border-radius: .35rem;
+  transform: none;
+  visibility: visible;
+}
+
+.coffee-scene--unavailable .coffee-close-label { display: inline; }
+.coffee-scene--unavailable .coffee-power { display: none; }
+
+.coffee-scene--unavailable .coffee-drinks:not([hidden]) {
+  position: static;
+  width: min(100%, 16rem);
+  height: 3.8rem;
+  transform: none;
+  visibility: visible;
+}
+
+.coffee-scene--unavailable .coffee-replay:not([hidden]) {
+  position: static;
+  translate: none;
+}
+
+.coffee-loading-state {
+  display: grid;
+  justify-items: center;
+  gap: .4rem;
+  padding-bottom: .5rem;
+  text-align: center;
+}
+
+.coffee-loading-state p { margin: 0; }
+.coffee-loading-state progress {
+  width: min(100%, 12rem);
+  accent-color: var(--coffee-accent);
+}
+
+.coffee-dialog:has(.coffee-scene--3d) .coffee-loading-state {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.coffee-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+.coffee-scene--3d > .coffee-canvas { visibility: visible; }
+
+.coffee-sound,
+.coffee-drinks {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  visibility: hidden;
+}
+
+.coffee-scene--3d .coffee-sound,
+.coffee-scene--3d .coffee-drinks { visibility: visible; }
+
+.coffee-sound {
+  display: grid;
+  place-items: center;
+  top: var(--coffee-sound-y);
+  left: var(--coffee-sound-x);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #fff3dc;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.coffee-sound svg { width: clamp(13px, 3.8cqh, 20px); }
+.coffee-sound[aria-pressed="false"] .coffee-sound-on,
+.coffee-sound[aria-pressed="true"] .coffee-sound-off { display: none; }
+.coffee-sound[aria-pressed="true"] { color: #efb77d; }
+
+.coffee-drinks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  left: var(--coffee-menu-x);
+  top: var(--coffee-menu-y);
+  width: var(--coffee-menu-width);
+  height: var(--coffee-menu-height);
+  gap: clamp(2px, .7cqw, 4px);
+  container-type: inline-size;
+}
+
+.coffee-drinks button {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 0 clamp(1px, .5cqh, 3px);
+  border: 1px solid #635244;
+  border-radius: 4px;
+  color: #fff5e7;
+  background: #191813;
+  font: 620 clamp(.3rem, 5.3cqw, .73rem)/1.05 system-ui, sans-serif;
+  letter-spacing: -.015em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.coffee-drink-photo {
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1;
+  background: url('./assets/coffee-menu.webp') var(--coffee-photo-position) / 200% 200% no-repeat;
+}
+
+@media (hover: hover) {
+  .coffee-drinks button:hover {
+    border-color: #b3936a;
+    color: #ffdda9;
+  }
+}
+
+.coffee-drinks button:focus-visible {
+  outline: 1px solid #ffca8a;
+  outline-offset: -2px;
+  color: #ffdda9;
+}
+
+.coffee-drinks button:active { scale: .97; border-color: #efb77d; }
+.coffee-sound:focus-visible { outline: 2px solid #efb77d; outline-offset: 1px; }
+.coffee-sound[hidden], .coffee-drinks[hidden] { display: none; }
+
+.coffee-watch {
+  position: absolute;
+  z-index: 3;
+  left: 3%;
+  bottom: calc((100% - 100dvh) / 2 - 2px);
+  width: clamp(88px, 28cqw, 156px);
+  aspect-ratio: 1 / 2;
+  pointer-events: none;
+  background: url('./assets/pov-watch.webp') center / contain no-repeat;
+  animation: coffee-watch 1.8s cubic-bezier(.44,.07,.29,.98) both;
+}
+
+.coffee-watch-face {
+  position: absolute;
+  top: 53.1%;
+  left: 35.6%;
+  translate: -50% -50%;
+  width: 27%;
+  height: 11.8%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: clamp(1px, .34cqw, 2px);
+  border-radius: 24%;
+  background: radial-gradient(ellipse at 75% 0%, #142820, #030907 70%);
+  color: #f0fff7;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.coffee-watch-date {
+  color: #8bc7ab;
+  font: 650 clamp(4px, 1cqw, 6px)/1 system-ui, sans-serif;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.coffee-watch-time {
+  font: 540 clamp(8px, 2.3cqw, 13px)/1 system-ui, sans-serif;
+  letter-spacing: -.02em;
+}
+
+.coffee-watch-meter {
+  width: 68%;
+  height: 1px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: #294536;
+}
+
+.coffee-watch-meter::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(var(--watch-progress, 0));
+  transform-origin: left;
+  background: #91e6ba;
+}
+
+@keyframes coffee-watch {
+  0%, 100% { transform: translate(-25px, 102%) rotate(-9deg); }
+  26%, 73% { transform: translate(0, 0) rotate(0); }
+}
+
+.coffee-replay {
+  position: absolute;
+  z-index: 2;
+  top: 98%;
+  left: 50%;
+  translate: -50% 0;
+  min-height: 36px;
+  padding: .35rem .85rem;
+  border: 1px solid #665b48;
+  border-radius: 6px;
+  background: #242a21;
+  color: #fff3dc;
+  font: 650 .82rem/1.1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.coffee-replay:hover,
+.coffee-replay:focus-visible { background: #453b2f; outline: 2px solid #d79a5e; }
+
+.coffee-scene--3d .coffee-replay:not([hidden]) {
+  top: var(--coffee-replay-y);
+  left: var(--coffee-replay-x);
+  translate: -50% -50%;
+  min-height: 0;
+  height: var(--coffee-replay-height);
+  width: 26cqw;
+  justify-content: space-between;
+  padding: 0 clamp(2px, 1cqw, 6px);
+  font-size: clamp(5px, 2.12cqw, 11px);
+  font-weight: 580;
+  white-space: nowrap;
+  border: 0;
+  border-top: 1px solid #65644c;
+  border-radius: 0;
+  background: transparent;
+  color: #fff3dc;
+}
+
+.coffee-replay:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+}
+
+.coffee-replay svg {
+  width: 1em;
+  height: 1em;
+  color: #efb77d;
+}
+
+.coffee-scene--3d .coffee-replay:is(:hover, :focus-visible) {
+  border-color: #efb77d;
+  background: #efb77d16;
+  color: #ffd39e;
+}
+
+.coffee-scene--3d .coffee-replay:focus-visible { outline: 1px solid #efb77d; outline-offset: 1px; }
+
+.coffee-cup-action {
+  position: absolute;
+  z-index: 2;
+  top: var(--coffee-cup-y);
+  left: var(--coffee-cup-x);
+  width: max(44px, var(--coffee-cup-width));
+  height: max(44px, var(--coffee-cup-height));
+  padding: 0;
+  translate: -50% -50%;
+  border: 0;
+  border-radius: 12%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.coffee-scene--3d .coffee-cup-action span { display: none; }
+.coffee-cup-action:focus-visible { outline: 2px solid #efb77d; outline-offset: 2px; }
+
+@media (hover: hover) {
+  .coffee-scene--3d .coffee-cup-action:hover {
+    background: #efb77d10;
+    box-shadow: inset 0 0 0 1px #efb77da0;
+  }
+}
+
+.coffee-scene--unavailable .coffee-cup-action {
+  position: static;
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  padding: 0 .75rem;
+  translate: none;
+  border: 1px solid var(--coffee-accent);
+  border-radius: .35rem;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .coffee-dialog[open]:not([data-opening]):not([data-exiting]) .coffee-scene--3d {
+    animation: coffee-scene-in 380ms ease-out both;
+  }
+
+  .coffee-dialog[open]:not([data-opening])::backdrop {
+    animation: coffee-backdrop-in 360ms ease-out both;
+  }
+
+  .coffee-dialog[data-exiting] .coffee-scene--3d {
+    animation: coffee-scene-out 320ms ease-in 180ms both;
+  }
+
+  .coffee-dialog[data-exiting]:not([data-opening])::backdrop {
+    animation: coffee-backdrop-out 330ms ease-in 230ms both;
+  }
+}
+
+@keyframes coffee-scene-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes coffee-scene-out {
+  to { opacity: 0; }
+}
+
+@keyframes coffee-backdrop-in { from { opacity: .25; } to { opacity: 1; } }
+@keyframes coffee-backdrop-out { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .coffee-watch { display: none; }
+}
+
+.coffee-scene:has(.coffee-drinks:not([hidden])) :is(.coffee-sound, .coffee-close) {
+  height: min(44px, 6.5cqh);
+}
+
