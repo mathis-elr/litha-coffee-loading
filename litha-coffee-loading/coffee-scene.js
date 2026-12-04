@@ -326,9 +326,9 @@ export async function createMachineView(container, {
       }
       if (cameraSettled) return false;
       entranceStarted ??= now;
-      const progress = state.reduced ? 1 : Math.min(1, state.exiting
+      const progress = state.reduced ? 1 : MathUtils.clamp(state.exiting
         ? (now - exitStarted) / 500
-        : (now - entranceStarted) / 700);
+        : (now - entranceStarted) / 700, 0, 1);
       const ease = MathUtils.smootherstep(progress, 0, 1);
       if (state.exiting) {
         camera.position.lerpVectors(exitStartPosition, exitPosition, ease);
@@ -383,6 +383,8 @@ export async function createMachineView(container, {
         container.classList.add('coffee-scene--3d');
         const dialog = container.closest('dialog');
         if (dialog.hasAttribute('data-opening')) {
+          // Start the visible camera move after the first frame has compiled and rendered.
+          entranceStarted = performance.now();
           dialog.removeAttribute('data-opening');
           const focusTarget = state.selecting ? drinkMenu.querySelector('button') : closeButton;
           focusTarget.focus({ preventScroll: true });
