@@ -1,4 +1,6 @@
-/litha-coffee-loading/node_modules/
+node_modules/
+/design/GIGA-W10-web.blend
+/design/GIGA-W10-web.png
 /.ndi-*
 /*.tgz
 /*.zip

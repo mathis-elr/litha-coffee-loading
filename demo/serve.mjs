@@ -5,24 +5,23 @@ import { gzip } from 'node:zlib';
 
 const js = 'text/javascript; charset=utf-8';
 const gzipAsync = promisify(gzip);
+const root = new URL('../', import.meta.url);
 const three = 'node_modules/three';
 const files = new Map([
-  ['/', ['index.html', 'text/html; charset=utf-8']],
-  ['/demo.js', ['demo.js', js]],
-  ['/coffee-loader.js', ['coffee-loader.js', js]],
-  ['/coffee-scene.js', ['coffee-scene.js', js]],
-  ['/coffee-beans.js', ['coffee-beans.js', js]],
-  ['/coffee-effects.js', ['coffee-effects.js', js]],
-  ['/coffee-sound.js', ['coffee-sound.js', js]],
-  ...['grinder.mp3', 'pump.mp3', 'pour.mp3', 'milk.mp3', 'sigh.mp3'].map(file => [
-    '/assets/sound/' + file, ['assets/sound/' + file, 'audio/mpeg'],
+  ['/', ['demo/index.html', 'text/html; charset=utf-8']],
+  ['/demo.js', ['demo/demo.js', js]],
+  ...['coffee-loader.js', 'coffee-scene.js', 'coffee-beans.js', 'coffee-effects.js', 'coffee-sound.js'].map(file => [
+    '/' + file, ['src/' + file, js],
   ]),
-  ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
-  ['/studio.css', ['studio.css', 'text/css; charset=utf-8']],
-  ['/assets/coffee-menu.webp', ['assets/coffee-menu.webp', 'image/webp']],
-  ['/assets/pov-watch.webp', ['assets/pov-watch.webp', 'image/webp']],
-  ['/assets/giga-w10.glb', ['assets/giga-w10.glb', 'model/gltf-binary']],
-  ['/assets/room-reflections.zlib', ['assets/room-reflections.zlib', 'application/octet-stream']],
+  ...['grinder.mp3', 'pump.mp3', 'pour.mp3', 'milk.mp3', 'sigh.mp3'].map(file => [
+    '/assets/sound/' + file, ['src/assets/sound/' + file, 'audio/mpeg'],
+  ]),
+  ['/styles.css', ['src/styles.css', 'text/css; charset=utf-8']],
+  ['/studio.css', ['src/studio.css', 'text/css; charset=utf-8']],
+  ['/assets/coffee-menu.webp', ['src/assets/coffee-menu.webp', 'image/webp']],
+  ['/assets/pov-watch.webp', ['src/assets/pov-watch.webp', 'image/webp']],
+  ['/assets/giga-w10.glb', ['src/assets/giga-w10.glb', 'model/gltf-binary']],
+  ['/assets/room-reflections.zlib', ['src/assets/room-reflections.zlib', 'application/octet-stream']],
   ...['three.module.min.js', 'three.core.min.js'].map((file) => [
     '/vendor/three/' + file, [three + '/build/' + file, js],
   ]),
@@ -35,7 +34,7 @@ const files = new Map([
     ['draco_wasm_wrapper.js', js],
     ['draco_decoder.wasm', 'application/wasm'],
   ].map(([file, type]) => [
-    '/vendor/draco/' + file, ['vendor/draco/' + file, type],
+    '/vendor/draco/' + file, ['src/vendor/draco/' + file, type],
   ]),
 ]);
 
@@ -58,7 +57,7 @@ createServer(async (request, response) => {
 
   try {
     const [name, type] = file;
-    const source = await readFile(new URL(name, import.meta.url));
+    const source = await readFile(new URL(name, root));
     const headers = {
       'Content-Type': type,
       'Cache-Control': 'no-store',

@@ -2,6 +2,10 @@
   "name": "litha-coffee-loading-3d",
   "version": "0.1.0",
   "description": "A framework-independent 3D coffee machine loader for the web.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mathis-elr/litha-coffee-loading.git"
+  },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
@@ -10,21 +14,17 @@
   "exports": {
     ".": {
       "types": "./index.d.ts",
-      "import": "./coffee-loader.js"
+      "import": "./src/coffee-loader.js"
     },
-    "./styles.css": "./styles.css"
+    "./styles.css": "./src/styles.css"
   },
   "files": [
-    "coffee-*.js",
     "index.d.ts",
-    "styles.css",
-    "studio.css",
-    "assets/",
-    "vendor/draco/"
+    "src/"
   ],
-  "sideEffects": ["./styles.css", "./studio.css"],
+  "sideEffects": ["./src/styles.css", "./src/studio.css"],
   "scripts": {
-    "start": "node serve.mjs"
+    "start": "node demo/serve.mjs"
   },
   "dependencies": {
     "three": "0.183.2"

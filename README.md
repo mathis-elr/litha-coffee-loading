@@ -2,6 +2,10 @@
 
 Un loader JavaScript qui prépare un café en 3D pendant le chargement d’un site ou d’une opération. La modale se superpose à la page existante. À la fin, elle s’efface pour révéler le site sur la même URL.
 
+[Paquet npm](https://www.npmjs.com/package/litha-coffee-loading-3d) · [Démo en ligne](https://litha-coffee-loading-3d.flowinglight9.chatgpt.site/) · [Vidéo MP4](docs/demo.mp4)
+
+[![Voir la vidéo de démonstration](docs/demo-poster.webp)](docs/demo.mp4)
+
 ## Installation
 
 Installez le paquet depuis votre application.
@@ -10,7 +14,7 @@ Installez le paquet depuis votre application.
 npm install litha-coffee-loading-3d
 ```
 
-Pour créer une archive locale, exécutez `npm ci` puis `npm pack` dans le dossier `litha-coffee-loading/`.
+Pour créer une archive locale, exécutez `npm ci` puis `npm pack` à la racine du dépôt.
 
 ## Intégration
 
@@ -66,6 +70,6 @@ export async function chargerAvecCafe(chargerLeSite) {
 
 Le paquet ESM fournit ses types, son CSS, le modèle et les médias. L’intégration a été testée avec Vite. Dans un framework avec rendu serveur, instanciez le composant côté client et appelez `destroy()` au démontage. Draco utilise un worker `blob:`. Si la 3D échoue, le statut HTML et la commande de fermeture restent disponibles.
 
-La démo autonome affiche le loader au premier accès et laisse une page vide après sa fermeture. [Démo en ligne](https://litha-coffee-loading-3d.flowinglight9.chatgpt.site/) · [Mode indéterminé](https://litha-coffee-loading-3d.flowinglight9.chatgpt.site/?mode=indeterminate)
+La démo autonome affiche le loader au premier accès et laisse une page vide après sa fermeture. [Mode indéterminé](https://litha-coffee-loading-3d.flowinglight9.chatgpt.site/?mode=indeterminate)
 
-En local, lancez `npm ci` puis `npm start` dans `litha-coffee-loading/`. [Démo locale](http://127.0.0.1:4173/) · [Crédits audio](assets/sound/CREDITS.md)
+En local, lancez `npm ci` puis `npm start` à la racine du dépôt. [Démo locale](http://127.0.0.1:4173/) · [Crédits audio](src/assets/sound/CREDITS.md)

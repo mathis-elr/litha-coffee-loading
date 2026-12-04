@@ -74,7 +74,7 @@ for obj in scene.objects:
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.wm.save_as_mainfile(filepath=str(project / "design" / "GIGA-W10-web.blend"), compress=True)
 bpy.ops.export_scene.gltf(
-    filepath=str(project / "assets" / "giga-w10.glb"),
+    filepath=str(project / "src" / "assets" / "giga-w10.glb"),
     export_format="GLB",
     use_selection=True,
     export_cameras=False,
