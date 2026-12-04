@@ -1,7 +1,11 @@
 {
-  "name": "litha-coffee-loading",
+  "name": "litha-coffee-loading-3d",
   "version": "0.1.0",
-  "private": true,
+  "description": "A framework-independent 3D coffee machine loader for the web.",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "type": "module",
   "exports": {
     ".": {

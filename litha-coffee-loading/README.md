@@ -4,21 +4,21 @@ Un loader JavaScript qui prépare un café en 3D pendant le chargement d’un si
 
 ## Installation
 
-Le paquet est disponible en archive locale. Installez le `.tgz` depuis votre application en adaptant son chemin si nécessaire.
+Installez le paquet depuis votre application.
 
 ```sh
-npm install ./litha-coffee-loading-0.1.0.tgz
+npm install litha-coffee-loading-3d
 ```
 
-Pour recréer l’archive depuis le dépôt, exécutez `npm ci` puis `npm pack` dans le dossier `litha-coffee-loading/`. Le paquet reste privé et se distribue pour l’instant sous forme d’archive.
+Pour créer une archive locale, exécutez `npm ci` puis `npm pack` dans le dossier `litha-coffee-loading/`.
 
 ## Intégration
 
 Importez le module et le CSS dans votre code client. L’ouverture peut se préparer pendant que le site charge. Appelez `finish()` lorsque l’opération réussit et `stop()` en cas d’erreur.
 
 ```js
-import { createCoffeeLoader } from 'litha-coffee-loading';
-import 'litha-coffee-loading/styles.css';
+import { createCoffeeLoader } from 'litha-coffee-loading-3d';
+import 'litha-coffee-loading-3d/styles.css';
 
 const loader = createCoffeeLoader({ completeMessage: 'Café prêt' });
 void loader.preload(); // Facultatif. Prépare la 3D sans ouvrir la modale.
@@ -66,4 +66,6 @@ export async function chargerAvecCafe(chargerLeSite) {
 
 Le paquet ESM fournit ses types, son CSS, le modèle et les médias. L’intégration a été testée avec Vite. Dans un framework avec rendu serveur, instanciez le composant côté client et appelez `destroy()` au démontage. Draco utilise un worker `blob:`. Si la 3D échoue, le statut HTML et la commande de fermeture restent disponibles.
 
-Dans `litha-coffee-loading/`, lancez `npm ci` puis `npm start`. Essayez [la démo](http://127.0.0.1:4173/) ou [le mode indéterminé](http://127.0.0.1:4173/?mode=indeterminate). La démo autonome ne contient que le loader et laisse une page vide après sa fermeture. [Crédits audio](assets/sound/CREDITS.md)
+La démo autonome affiche le loader au premier accès et laisse une page vide après sa fermeture. [Démo en ligne](https://litha-coffee-loading-3d.flowinglight9.chatgpt.site/) · [Mode indéterminé](https://litha-coffee-loading-3d.flowinglight9.chatgpt.site/?mode=indeterminate)
+
+En local, lancez `npm ci` puis `npm start` dans `litha-coffee-loading/`. [Démo locale](http://127.0.0.1:4173/) · [Crédits audio](assets/sound/CREDITS.md)
