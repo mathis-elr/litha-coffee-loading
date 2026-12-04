@@ -130,7 +130,7 @@ function createDisplay(panel, accentColor) {
   let lastPercent;
   let lastMessage;
   return {
-    update({ completion, determined, level, selecting, reduced, message, replay, clickToExit }, now) {
+    update({ completion, determined, level, selecting, reduced, message, replay }, now) {
       const known = determined || completion;
       const sweep = !selecting && !known && !reduced;
       const width = known ? level : .23;
@@ -142,7 +142,7 @@ function createDisplay(panel, accentColor) {
       face.visible = !selecting;
 
       const percent = known && !replay ? Math.floor(level * 100 + 1e-8) + ' %' : '';
-      const caption = completion ? (clickToExit ? `${message} · Touchez la tasse` : message) : '';
+      const caption = completion ? `${message} · Touchez la tasse` : '';
       if (face.visible && (percent !== lastPercent || caption !== lastMessage)) {
         lastPercent = percent;
         lastMessage = caption;

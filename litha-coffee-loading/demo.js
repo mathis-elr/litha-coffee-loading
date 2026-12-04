@@ -3,7 +3,6 @@ import { createCoffeeLoader } from './coffee-loader.js';
 const loader = createCoffeeLoader({
   loadingMessage: 'Chargement…',
   completeMessage: 'Café prêt',
-  autoClose: false,
   onReplay: () => runDemo(true),
 });
 const mode = new URLSearchParams(location.search).get('mode');

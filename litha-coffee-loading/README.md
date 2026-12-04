@@ -72,8 +72,8 @@ Pour une durée inconnue, utilisez `loader.start()`. La barre indique que le tra
 | `loadingMessage` | `Préparation en cours.` | Message pendant l’attente. |
 | `completeMessage` | `Café prêt` | Message de réussite après `finish()`. |
 | `accentColor` | Ambre en 3D et sable sur l’affichage HTML | Couleur commune de la progression lorsque l’option est renseignée. |
-| `autoClose` | `false` | Après la fin du cycle, un clic sur la tasse ferme la modale. Avec `true`, la sortie se lance automatiquement après le délai configuré. |
-| `closeDelayMs` | 1 850 ms avec 3D animée, 400 ms avec l’affichage HTML ou le mouvement réduit | Durée d’affichage du résultat avant la sortie automatique quand `autoClose` vaut `true`. |
+| `autoClose` | `true` | Un clic sur la tasse lance la sortie dès que le café est prêt. L’option `false` désactive la sortie temporisée. |
+| `closeDelayMs` | 3 000 ms | Durée d’affichage du résultat avant la sortie automatique quand `autoClose` vaut `true`. |
 | `drink` | `espresso` | Recette initiale parmi `espresso`, `lungo`, `cappuccino`, `doppio` et `americano`. |
 | `sound` | `true` | Affiche la commande de son. La lecture commence après une action de l’utilisateur. |
 | `onReplay` | — | Fonction appelée par le bouton « Rejouer » après la fermeture du cycle terminé. Cette option sert à la démo et reste facultative. |

@@ -39,8 +39,8 @@ export function createCoffeeLoader({
   loadingMessage = 'Préparation en cours.',
   completeMessage = 'Café prêt',
   accentColor,
-  autoClose = false,
-  closeDelayMs,
+  autoClose = true,
+  closeDelayMs = 3000,
   drink = 'espresso',
   onReplay,
   sound: allowSound = true,
@@ -180,7 +180,6 @@ export function createCoffeeLoader({
       pouring: extracting && !reduceMotion.matches,
       reduced: reduceMotion.matches, completion, determined, selecting, exiting,
       message: status.textContent, replay: completion && typeof onReplay === 'function',
-      clickToExit: !autoClose,
     });
   }
 
@@ -353,20 +352,20 @@ export function createCoffeeLoader({
       if (!progressBar.hasAttribute('value')) progressBar.hidden = true;
       setStatus(completeMessage);
       replayButton.hidden = typeof onReplay !== 'function';
-      cupAction.hidden = autoClose;
+      cupAction.hidden = false;
       setLevel(1);
       if (!cupAction.hidden && document.activeElement === closeButton) {
         cupAction.focus({ preventScroll: true });
       }
       if (autoClose) {
-        const delay = closeDelayMs ?? (machine && !reduceMotion.matches ? 1850 : 400);
-        closeTimer = setTimeout(beginExit, delay);
+        closeTimer = setTimeout(beginExit, closeDelayMs);
       }
     });
   }
 
   function beginExit() {
     if (phase !== 'complete') return;
+    clearTimeout(closeTimer);
     if (!machine || reduceMotion.matches || document.hidden) {
       stop();
       return;

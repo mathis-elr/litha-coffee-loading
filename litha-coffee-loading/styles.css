@@ -402,6 +402,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .coffee-dialog:not([data-exiting]) .coffee-scene--3d .coffee-cup-action:not([hidden])::after {
+    content: '';
+    position: absolute;
+    inset: 4%;
+    border: 1.5px solid #ffca86;
+    border-radius: 28%;
+    pointer-events: none;
+    animation: coffee-touch-cue 1.25s ease-out 2;
+  }
+
   .coffee-dialog[open]:not([data-opening]):not([data-exiting]) .coffee-scene--3d {
     animation: coffee-scene-in 380ms ease-out both;
   }
@@ -417,6 +427,11 @@
   .coffee-dialog[data-exiting]:not([data-opening])::backdrop {
     animation: coffee-backdrop-out 330ms ease-in 230ms both;
   }
+}
+
+@keyframes coffee-touch-cue {
+  from { opacity: .9; transform: scale(.89); }
+  to { opacity: 0; transform: scale(1.13); }
 }
 
 @keyframes coffee-scene-in {
