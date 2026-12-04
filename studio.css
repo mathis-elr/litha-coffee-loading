@@ -1,0 +1,5 @@
+.coffee-dialog::backdrop {
+  background:
+    radial-gradient(ellipse at 42% 34%, #353d35 0%, #232c25 35%, transparent 77%),
+    #111613;
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Litha Coffee Loading</title>
+    <link rel="preload" href="./assets/giga-w10.glb" as="fetch" crossorigin>
+    <link rel="preload" href="./assets/room-reflections.zlib" as="fetch" crossorigin>
+    <link rel="preload" href="./assets/pov-watch.webp" as="image" media="(prefers-reduced-motion: no-preference)" fetchpriority="low">
+    <link rel="stylesheet" href="./styles.css">
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        body[data-demo-booting]::before {
+          content: '';
+          position: fixed;
+          inset: 0;
+          pointer-events: none;
+          background: radial-gradient(ellipse at 50% 77%, #526052 0%, #222b23 34%, transparent 66%);
+          animation: studio-wake 850ms ease-out both;
+        }
+        @keyframes studio-wake {
+          from { opacity: 0; transform: scale(.58); }
+          to { opacity: .85; transform: scale(1); }
+        }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.min.js",
+          "three/addons/": "./vendor/three/addons/"
+        }
+      }
+    </script>
+    <link rel="modulepreload" href="./vendor/three/three.module.min.js">
+    <link rel="modulepreload" href="./vendor/three/three.core.min.js">
+    <link rel="preload" href="./vendor/draco/draco_wasm_wrapper.js" as="fetch" crossorigin>
+    <link rel="preload" href="./vendor/draco/draco_decoder.wasm" as="fetch" crossorigin>
+    <link rel="modulepreload" href="./coffee-scene.js">
+    <script type="module" src="./demo.js"></script>
+  </head>
+  <body data-demo-booting></body>
+</html>
